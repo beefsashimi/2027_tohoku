@@ -2,827 +2,689 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>東北冬日溫泉自駕遊 6日5夜 | Tohoku 6D5N Winter Onsen Road Trip</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f6f7f9;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --text: #1e293b;
-      --text-muted: #64748b;
-      --primary: #1b365d;
-      --primary-soft: #eef3f9;
-      --accent: #b45309;
-      --accent-soft: #fef3c7;
-      --border: #e2e8f0;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
+      --surface-alt: #f0f3f7;
+      --text: #1b2430;
+      --muted: #5a6677;
+      --accent: #1d4ed8;
+      --accent-soft: #e8efff;
+      --border: #dfe5ee;
+      --shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
+      --badge-bg: #eef2ff;
+      --badge-text: #1e40af;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    [data-theme="dark"] {
+      --bg: #0f141c;
+      --surface: #171f2b;
+      --surface-alt: #1f2937;
+      --text: #edf2f7;
+      --muted: #9aa7b8;
+      --accent: #60a5fa;
+      --accent-soft: #1e2d45;
+      --border: #2a3648;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --badge-bg: #1e2d45;
+      --badge-text: #93c5fd;
     }
 
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Hiragino Sans", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.75;
-      padding-bottom: calc(56px + env(safe-area-inset-bottom));
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    a {
-      color: #1d4ed8;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(29, 78, 216, 0.28);
-      transition: all 0.15s ease;
-    }
-
-    a:hover {
-      color: #1e3a8a;
-      border-bottom-color: #1e3a8a;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #13294b 0%, #1e4273 55%, #2c5282 100%);
-      color: #ffffff;
-      padding: calc(36px + env(safe-area-inset-top)) 20px 38px;
-      text-align: center;
-      box-shadow: 0 6px 24px rgba(19, 41, 75, 0.18);
-    }
-
-    .hero h1 {
-      font-size: clamp(1.45rem, 4.5vw, 1.95rem);
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      margin-bottom: 8px;
-      line-height: 1.35;
-    }
-
-    .hero .subtitle {
-      font-size: clamp(0.88rem, 2.8vw, 0.98rem);
-      color: rgba(255, 255, 255, 0.92);
-      letter-spacing: 0.02em;
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     .container {
-      max-width: 960px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 16px 16px 64px;
     }
 
-    .meta-card {
+    header.hero {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      margin: -22px auto 20px;
+      border-radius: 16px;
+      padding: 20px;
       box-shadow: var(--shadow);
+      margin-bottom: 16px;
       position: relative;
-      z-index: 10;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .theme-toggle {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
     }
 
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      gap: 10px;
       margin-bottom: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
     }
 
-    .meta-item .label,
-    .route-line .label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      margin-bottom: 3px;
     }
 
-    .meta-item .value {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .route-line {
+    .meta-value {
       font-size: 0.92rem;
-      color: var(--text);
-      line-height: 1.85;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .route-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    .route-box strong {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
     }
 
     .day-tabs {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(244, 246, 249, 0.95);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 10px 4px;
-      margin: 0 -4px 16px;
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+      padding: 6px 2px 12px;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
       scrollbar-width: none;
     }
-
-    .day-tabs::-webkit-scrollbar {
-      display: none;
-    }
+    .day-tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
+      flex: 0 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      min-height: 38px;
-      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      padding: 7px 14px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
       transition: all 0.15s ease;
     }
 
-    .tab-btn:hover,
     .tab-btn.active {
-      background: var(--primary);
+      background: var(--accent);
       color: #ffffff;
-      border-color: var(--primary);
+      border-color: var(--accent);
     }
 
-    .section-heading {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 6px 0 16px;
-      padding-left: 12px;
-      border-left: 4px solid var(--primary);
+    .section-title {
+      font-size: 1.12rem;
+      margin: 8px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .day-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      margin-bottom: 22px;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow);
-      scroll-margin-top: 64px;
     }
 
-    .day-badge-row {
+    .day-card.hidden { display: none; }
+
+    .day-header {
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 6px;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .day-badge {
-      background: var(--primary);
-      color: #ffffff;
       font-size: 0.78rem;
       font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 6px;
-      letter-spacing: 0.05em;
+      color: var(--accent);
+      letter-spacing: 0.06em;
     }
 
     .day-date {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
-    .day-route-title {
-      font-size: 1.12rem;
-      font-weight: 700;
+    .day-route {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 14px;
       color: var(--text);
-      margin-bottom: 16px;
-      line-height: 1.55;
     }
 
     .photo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .photo-card {
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: var(--surface-soft);
-      display: flex;
-      flex-direction: column;
+      background: var(--surface-alt);
     }
 
     .photo-card img {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      height: 155px;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
-    }
-
-    .photo-card:hover img {
-      transform: scale(1.03);
     }
 
     .photo-caption {
-      padding: 8px 12px;
-      font-size: 0.83rem;
+      padding: 7px 10px;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--text);
-      background: var(--surface-soft);
-      border-top: 1px solid var(--border);
     }
 
-    .photo-caption a {
-      border-bottom: none;
-      color: var(--primary);
-    }
-
-    .photo-caption a:hover {
-      text-decoration: underline;
-    }
-
-    .timeline-list {
+    .timeline {
       list-style: none;
-      margin: 14px 0 18px;
-      padding-left: 0;
+      margin-bottom: 14px;
     }
 
-    .timeline-list li {
+    .timeline li {
       position: relative;
-      padding-left: 18px;
-      margin-bottom: 11px;
-      font-size: 0.95rem;
-    }
-
-    .timeline-list li::before {
-      content: "•";
-      position: absolute;
-      left: 2px;
-      top: 0;
-      color: var(--primary);
-      font-weight: 900;
-    }
-
-    .time-tag {
-      font-weight: 700;
-      color: var(--primary);
-      margin-right: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stay-box {
-      background: var(--primary-soft);
-      border-left: 4px solid var(--primary);
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      padding-left: 16px;
+      margin-bottom: 8px;
       font-size: 0.92rem;
     }
 
-    .stay-box .stay-title {
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 2px;
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
-    .tip-box {
+    .alert-note {
       background: var(--accent-soft);
       border-left: 4px solid var(--accent);
       border-radius: 8px;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      font-size: 0.88rem;
-      color: #78350f;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
     }
 
-    .meal-table {
+    .stay-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .stay-box span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    table.meals {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      font-size: 0.85rem;
+      border-radius: 10px;
       overflow: hidden;
     }
 
-    .meal-table th {
-      background: var(--surface-soft);
-      color: var(--text-muted);
-      font-weight: 700;
+    table.meals th, table.meals td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
       text-align: left;
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
+      vertical-align: top;
       width: 33.33%;
     }
 
-    .meal-table td {
-      padding: 9px 12px;
-      border-right: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .meal-table th:last-child,
-    .meal-table td:last-child {
-      border-right: none;
+    table.meals th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.8rem;
     }
 
     .notes-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      margin-top: 24px;
+      border-radius: 16px;
+      padding: 18px;
       box-shadow: var(--shadow);
     }
 
     .notes-card h2 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 12px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
     }
 
     .notes-card ul {
-      padding-left: 20px;
+      padding-left: 18px;
+      font-size: 0.9rem;
     }
 
-    .notes-card li {
-      margin-bottom: 9px;
-      font-size: 0.92rem;
-    }
+    .notes-card li { margin-bottom: 8px; }
 
     footer {
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      margin-top: 28px;
-    }
-
-    @media (max-width: 640px) {
-      .container {
-        padding: 0 12px;
-      }
-
-      .hero {
-        padding: calc(28px + env(safe-area-inset-top)) 14px 32px;
-      }
-
-      .meta-card {
-        padding: 16px;
-        margin-top: -18px;
-      }
-
-      .day-card {
-        padding: 16px 14px;
-        margin-bottom: 16px;
-      }
-
-      .day-route-title {
-        font-size: 1.04rem;
-      }
-
-      .photo-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .timeline-list li {
-        font-size: 0.92rem;
-        padding-left: 15px;
-      }
-
-      .meal-table,
-      .meal-table tbody,
-      .meal-table tr,
-      .meal-table th,
-      .meal-table td {
-        display: block;
-        width: 100%;
-      }
-
-      .meal-table tr:first-child {
-        display: none;
-      }
-
-      .meal-table td {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 8px 12px;
-      }
-
-      .meal-table td:last-child {
-        border-bottom: none;
-      }
-
-      .meal-table td::before {
-        display: inline-block;
-        font-weight: 700;
-        color: var(--text-muted);
-        margin-right: 8px;
-      }
-
-      .meal-table td:nth-child(1)::before { content: "早餐："; }
-      .meal-table td:nth-child(2)::before { content: "午餐："; }
-      .meal-table td:nth-child(3)::before { content: "晚餐："; }
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 24px;
     }
   </style>
 </head>
 <body>
-
-  <header class="hero">
-    <div class="container">
-      <h1>東北冬日溫泉自駕遊 6日5夜</h1>
-      <div class="subtitle">2027年2月27日（六）– 3月4日（四）｜蔵王包棟・銀山溫泉・大沢溫泉・酸ヶ湯・八甲田樹冰・八戶海鮮</div>
-    </div>
-  </header>
-
   <div class="container">
-    <section class="meta-card">
+    <header class="hero">
+      <div class="top-bar">
+        <span class="tag-pill">Tohoku 6D5N Winter Onsen Road Trip</span>
+        <button class="theme-toggle" id="themeToggle" type="button">🌙 深色模式</button>
+      </div>
+      <h1>東北冬日溫泉自駕遊 6日5夜</h1>
+      <p class="subtitle">2027年2月27日（六）– 3月4日（四）｜蔵王包棟・銀山溫泉・大沢溫泉・盛岡碗子蕎麥麵・酸ヶ湯・八甲田樹冰・八戶海鮮</p>
+
       <div class="meta-grid">
         <div class="meta-item">
-          <div class="label">出發日期 Dates</div>
-          <div class="value">2027年2月27日（六）– 3月4日（四）</div>
+          <div class="meta-label">出發日期 Dates</div>
+          <div class="meta-value">2027年2月27日（六）– 3月4日（四）</div>
         </div>
         <div class="meta-item">
-          <div class="label">自駕配置 Vehicle</div>
-          <div class="value">單程 4WD 休旅車（配雪胎 Studless Tires + ETC 卡）</div>
+          <div class="meta-label">自駕配置 Vehicle</div>
+          <div class="meta-value">單程 4WD 休旅車（配雪胎 Studless Tires + ETC 卡）</div>
         </div>
         <div class="meta-item">
-          <div class="label">往返航班 Flights</div>
-          <div class="value">香港快運 HK Express UO890 / UO891</div>
+          <div class="meta-label">往返航班 Flights</div>
+          <div class="meta-value">香港快運 HK Express UO890 / UO891</div>
         </div>
       </div>
-      <div class="route-line">
-        <div class="label">路線起訖 Route</div>
-        <div>
-          <a href="https://www.sendai-airport.co.jp/en/" target="_blank" rel="noopener">仙台空港（Sendai Airport）</a>取車 →
-          <a href="https://www.airbnb.jp/rooms/968531751988231045?adults=2&search_mode=regular_search&check_in=2027-01-02&check_out=2027-01-04&children=0&infants=0&pets=0&source_impression_id=p3_03b490c2-5a94-43cf-82ca-faf2a245acd8_28b0d0ff-2da8-4c0e-83ea-e4ba1ca864ae_0_968531751988231045_2&previous_page_section_name=1000&federated_search_id=03b490c2-5a94-43cf-82ca-faf2a245acd8" target="_blank" rel="noopener">旅の邸宅 GEN（蔵王）</a> →
-          <a href="https://mitsui-shopping-park.com/mop/sendaiport/" target="_blank" rel="noopener">三井 Outlet Park 仙台港</a> → <a href="https://www.matsushima-kanko.com/" target="_blank" rel="noopener">松島</a> →
-          <a href="https://www.ginzanonsen.jp/" target="_blank" rel="noopener">銀山温泉</a>（<a href="https://www.takimikan.jp/" target="_blank" rel="noopener">瀧見舘</a>） →
-          <a href="https://www.ichitabi.jp/spot/data.php?p=8" target="_blank" rel="noopener">嚴美溪</a> →
-          <a href="https://maps.google.com/?q=Osawa+Onsen+Sansuikaku,+Hanamaki,+Iwate" target="_blank" rel="noopener">大沢温泉 山水閣</a> →
-          <a href="http://www.takamatu-kouen.com/info/index.html" target="_blank" rel="noopener">盛岡 高松の池</a> →
-          <a href="https://sukayu.jp/" target="_blank" rel="noopener">酸ヶ湯温泉旅館</a> →
-          <a href="https://www.hakkoda-ropeway.jp/" target="_blank" rel="noopener">八甲田ロープウェー</a> →
-          <a href="https://www.849net.com/" target="_blank" rel="noopener">八戶 八食センター</a> →
-          <a href="https://hoshinoresorts.com/en/hotels/aomoriya/" target="_blank" rel="noopener">星野集團 青森屋</a> →
-          <a href="https://rent.toyota.co.jp/shop/detail.aspx?rCode=62101&eCode=017" target="_blank" rel="noopener">八戸駅西口</a>還車 → 東北新幹線返回仙台空港
-        </div>
-      </div>
-    </section>
 
-    <nav class="day-tabs" aria-label="每日行程導覽">
-      <button class="tab-btn active" onclick="filterDay('all', this)">全部行程 All</button>
-      <button class="tab-btn" onclick="filterDay('day1', this)">DAY 01 · 2/27 (六)</button>
-      <button class="tab-btn" onclick="filterDay('day2', this)">DAY 02 · 2/28 (日)</button>
-      <button class="tab-btn" onclick="filterDay('day3', this)">DAY 03 · 3/1 (一)</button>
-      <button class="tab-btn" onclick="filterDay('day4', this)">DAY 04 · 3/2 (二)</button>
-      <button class="tab-btn" onclick="filterDay('day5', this)">DAY 05 · 3/3 (三)</button>
-      <button class="tab-btn" onclick="filterDay('day6', this)">DAY 06 · 3/4 (四)</button>
+      <div class="route-box">
+        <strong>路線起訖 Route</strong>
+        <a href="https://maps.google.com/?q=Sendai+Airport" target="_blank">仙台空港（Sendai Airport）</a>取車 →
+        <a href="https://maps.google.com/?q=宮城蔵王・旅の邸宅+GEN" target="_blank">旅の邸宅 GEN（蔵王）</a> →
+        <a href="https://maps.google.com/?q=Mitsui+Outlet+Park+Sendai+Port" target="_blank">三井 Outlet Park 仙台港</a> →
+        <a href="https://maps.google.com/?q=Matsushima+Miyagi" target="_blank">松島</a> →
+        <a href="https://maps.google.com/?q=Ginzan+Onsen" target="_blank">銀山温泉</a>（<a href="https://www.takimikan.jp/" target="_blank">瀧見舘</a>） →
+        <a href="https://maps.google.com/?q=Genbikei+Gorge" target="_blank">嚴美溪</a> →
+        <a href="https://maps.google.com/?q=大沢温泉+山水閣" target="_blank">大沢温泉 山水閣</a> →
+        <a href="https://maps.google.com/?q=Takamatsu+Pond+Morioka" target="_blank">盛岡 高松の池</a> →
+        <a href="https://maps.google.com/?q=東家+本店+盛岡" target="_blank">東家 本店</a> →
+        <a href="https://maps.google.com/?q=道の駅+かづの+あんとらあ" target="_blank">道の駅 かづの あんとらあ</a> →
+        <a href="https://www.sukayu.jp/" target="_blank">酸ヶ湯温泉旅館</a> →
+        <a href="http://www.hakkoda-ropeway.jp/" target="_blank">八甲田ロープウェー</a> →
+        <a href="https://www.849net.com/" target="_blank">八戶 八食センター</a> →
+        <a href="https://hoshinoresorts.com/ja/hotels/aomoriya/" target="_blank">星野集團 青森屋</a> →
+        <a href="https://maps.google.com/?q=トヨタレンタカー+八戸駅西口店" target="_blank">八戸駅西口</a>還車 → 東北新幹線返回仙台空港
+      </div>
+    </header>
+
+    <nav class="day-tabs" aria-label="行程日數切換">
+      <button class="tab-btn active" data-day="all" type="button">全部行程 All</button>
+      <button class="tab-btn" data-day="day1" type="button">DAY 01 · 2/27 (六)</button>
+      <button class="tab-btn" data-day="day2" type="button">DAY 02 · 2/28 (日)</button>
+      <button class="tab-btn" data-day="day3" type="button">DAY 03 · 3/1 (一)</button>
+      <button class="tab-btn" data-day="day4" type="button">DAY 04 · 3/2 (二)</button>
+      <button class="tab-btn" data-day="day5" type="button">DAY 05 · 3/3 (三)</button>
+      <button class="tab-btn" data-day="day6" type="button">DAY 06 · 3/4 (四)</button>
     </nav>
 
-    <h2 class="section-heading">每日行程日誌 Daily Itinerary</h2>
+    <h2 class="section-title">每日行程日誌 Daily Itinerary</h2>
 
-    <!-- DAY 01 -->
-    <article class="day-card" id="day1" data-day="day1">
-      <div class="day-badge-row">
+    <!-- DAY 1 -->
+    <section class="day-card" data-day="day1">
+      <div class="day-header">
         <span class="day-badge">DAY 01</span>
         <span class="day-date">2027年2月27日（六）</span>
       </div>
-      <div class="day-route-title">
-        <a href="https://www.sendai-airport.co.jp/en/" target="_blank" rel="noopener">仙台空港（Sendai Airport）</a> →
-        <a href="https://natori-aeonmall.com/" target="_blank" rel="noopener">AEON Mall 名取</a> →
-        <a href="https://www.airbnb.jp/rooms/968531751988231045?adults=2&search_mode=regular_search&check_in=2027-01-02&check_out=2027-01-04&children=0&infants=0&pets=0&source_impression_id=p3_03b490c2-5a94-43cf-82ca-faf2a245acd8_28b0d0ff-2da8-4c0e-83ea-e4ba1ca864ae_0_968531751988231045_2&previous_page_section_name=1000&federated_search_id=03b490c2-5a94-43cf-82ca-faf2a245acd8" target="_blank" rel="noopener">旅の邸宅 GEN（Tabinoteitaku GEN）</a>
+      <div class="day-route">
+        <a href="https://maps.google.com/?q=Sendai+Airport" target="_blank">仙台空港（Sendai Airport）</a> →
+        <a href="https://maps.google.com/?q=AEON+Mall+Natori" target="_blank">AEON Mall 名取</a> →
+        <a href="https://maps.google.com/?q=宮城蔵王・旅の邸宅+GEN" target="_blank">旅の邸宅 GEN（Tabinoteitaku GEN）</a>
       </div>
-
       <div class="photo-grid">
         <div class="photo-card">
-          <img src="images/day1_zao.jpg" alt="宮城蔵王・旅の邸宅 GEN" loading="lazy" />
-          <div class="photo-caption"><a href="https://www.airbnb.jp/rooms/968531751988231045?adults=2&search_mode=regular_search&check_in=2027-01-02&check_out=2027-01-04&children=0&infants=0&pets=0&source_impression_id=p3_03b490c2-5a94-43cf-82ca-faf2a245acd8_28b0d0ff-2da8-4c0e-83ea-e4ba1ca864ae_0_968531751988231045_2&previous_page_section_name=1000&federated_search_id=03b490c2-5a94-43cf-82ca-faf2a245acd8" target="_blank" rel="noopener">宮城蔵王・旅の邸宅 GEN（包棟度假別墅）</a></div>
+          <img src="images/gen.jpg" alt="宮城蔵王・旅の邸宅 GEN" onerror="this.style.display='none'" />
+          <div class="photo-caption"><a href="https://maps.google.com/?q=宮城蔵王・旅の邸宅+GEN" target="_blank">宮城蔵王・旅の邸宅 GEN（包棟度假別墅）</a></div>
         </div>
       </div>
-
-      <ul class="timeline-list">
-        <li><span class="time-tag">06:00</span>出發前往香港國際機場（Hong Kong International Airport）。</li>
-        <li><span class="time-tag">09:00</span>搭乘香港快運 <a href="https://www.hkexpress.com/" target="_blank" rel="noopener">HK Express UO890</a> 由香港直飛仙台（09:00–14:05）。</li>
-        <li><span class="time-tag">14:05</span>抵達<a href="https://www.sendai-airport.co.jp/en/" target="_blank" rel="noopener">仙台国際空港（Sendai International Airport）</a>，辦理入境與海關手續。</li>
-        <li><span class="time-tag">15:30</span>前往機場租車櫃檯辦理取車手續（建議預訂 4WD 並配妥雪胎 Studless Tires）。</li>
-        <li><span class="time-tag">16:30</span>順路前往機場附近的 <a href="https://natori-aeonmall.com/" target="_blank" rel="noopener">AEON（イオンモール名取 / 鄰近超市）</a> 採買今晚自煮晚餐食材、飲品及早餐補給。</li>
-        <li><span class="time-tag">17:30</span>駕車前往宮城蔵王度假別墅 <a href="https://www.airbnb.jp/rooms/968531751988231045?adults=2&search_mode=regular_search&check_in=2027-01-02&check_out=2027-01-04&children=0&infants=0&pets=0&source_impression_id=p3_03b490c2-5a94-43cf-82ca-faf2a245acd8_28b0d0ff-2da8-4c0e-83ea-e4ba1ca864ae_0_968531751988231045_2&previous_page_section_name=1000&federated_search_id=03b490c2-5a94-43cf-82ca-faf2a245acd8" target="_blank" rel="noopener">旅の邸宅 GEN（Tabinoteitaku GEN）</a>（車程約 1 小時）。</li>
-        <li><span class="time-tag">18:30</span>抵達並辦理入住，於別墅內烹調晚餐並悠閒放鬆休息。</li>
+      <ul class="timeline">
+        <li>06:00 出發前往香港國際機場（Hong Kong International Airport）。</li>
+        <li>09:00 搭乘香港快運 <a href="https://www.hkexpress.com/" target="_blank">HK Express UO890</a> 由香港直飛仙台（09:00–14:05）。</li>
+        <li>14:05 抵達<a href="https://maps.google.com/?q=Sendai+Airport" target="_blank">仙台国際空港（Sendai International Airport）</a>，辦理入境與海關手續。</li>
+        <li>15:30 前往機場租車櫃檯辦理取車手續（建議預訂 4WD 並配妥雪胎 Studless Tires）。</li>
+        <li>16:30 順路前往機場附近的 <a href="https://maps.google.com/?q=AEON+Mall+Natori" target="_blank">AEON（イオンモール名取 / 鄰近超市）</a> 採買今晚自煮晚餐食材、飲品及早餐補給。</li>
+        <li>17:30 駕車前往宮城蔵王度假別墅 <a href="https://maps.google.com/?q=宮城蔵王・旅の邸宅+GEN" target="_blank">旅の邸宅 GEN（Tabinoteitaku GEN）</a>（車程約 1 小時）。</li>
+        <li>18:30 抵達並辦理入住，於別墅內烹調晚餐並悠閒放鬆休息。</li>
       </ul>
-
       <div class="stay-box">
-        <div class="stay-title">下榻住宿</div>
-        <div><a href="https://www.airbnb.jp/rooms/968531751988231045?adults=2&search_mode=regular_search&check_in=2027-01-02&check_out=2027-01-04&children=0&infants=0&pets=0&source_impression_id=p3_03b490c2-5a94-43cf-82ca-faf2a245acd8_28b0d0ff-2da8-4c0e-83ea-e4ba1ca864ae_0_968531751988231045_2&previous_page_section_name=1000&federated_search_id=03b490c2-5a94-43cf-82ca-faf2a245acd8" target="_blank" rel="noopener">旅の邸宅 GEN（Tabinoteitaku GEN）</a>（宮城県蔵王町・獨棟包棟別墅）</div>
+        <span>下榻住宿</span>
+        <a href="https://maps.google.com/?q=宮城蔵王・旅の邸宅+GEN" target="_blank">旅の邸宅 GEN（Tabinoteitaku GEN）</a>（宮城県蔵王町・獨棟包棟別墅）
       </div>
-
-      <table class="meal-table">
-        <tr>
-          <th>早餐 Breakfast</th>
-          <th>午餐 Lunch</th>
-          <th>晚餐 Dinner</th>
-        </tr>
-        <tr>
-          <td>機上 / 機場輕食</td>
-          <td>機上餐飲</td>
-          <td>AEON 採買食材・別墅自煮晚餐</td>
-        </tr>
+      <table class="meals">
+        <thead>
+          <tr><th>早餐 Breakfast</th><th>午餐 Lunch</th><th>晚餐 Dinner</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>機上 / 機場輕食</td><td>機上餐飲</td><td>AEON 採買食材・別墅自煮晚餐</td></tr>
+        </tbody>
       </table>
-    </article>
+    </section>
 
-    <!-- DAY 02 -->
-    <article class="day-card" id="day2" data-day="day2">
-      <div class="day-badge-row">
+    <!-- DAY 2 -->
+    <section class="day-card" data-day="day2">
+      <div class="day-header">
         <span class="day-badge">DAY 02</span>
         <span class="day-date">2027年2月28日（日）</span>
       </div>
-      <div class="day-route-title">
-        <a href="https://www.airbnb.jp/rooms/968531751988231045?adults=2&search_mode=regular_search&check_in=2027-01-02&check_out=2027-01-04&children=0&infants=0&pets=0&source_impression_id=p3_03b490c2-5a94-43cf-82ca-faf2a245acd8_28b0d0ff-2da8-4c0e-83ea-e4ba1ca864ae_0_968531751988231045_2&previous_page_section_name=1000&federated_search_id=03b490c2-5a94-43cf-82ca-faf2a245acd8" target="_blank" rel="noopener">旅の邸宅 GEN</a> →
-        <a href="https://mitsui-shopping-park.com/mop/sendaiport/" target="_blank" rel="noopener">三井アウトレットパーク 仙台港</a> → <a href="https://www.matsushima-kanko.com/" target="_blank" rel="noopener">松島海岸</a> →
-        <a href="https://www.takimikan.jp/" target="_blank" rel="noopener">銀山温泉 瀧見舘（Takimi-kan）</a>
+      <div class="day-route">
+        <a href="https://maps.google.com/?q=宮城蔵王・旅の邸宅+GEN" target="_blank">旅の邸宅 GEN</a> →
+        <a href="https://maps.google.com/?q=Mitsui+Outlet+Park+Sendai+Port" target="_blank">三井アウトレットパーク 仙台港</a> →
+        <a href="https://maps.google.com/?q=Matsushima+Miyagi" target="_blank">松島海岸</a> →
+        <a href="https://www.takimikan.jp/" target="_blank">銀山温泉 瀧見舘（Takimi-kan）</a>
       </div>
-
       <div class="photo-grid">
         <div class="photo-card">
-          <img src="images/day2_ginzan.jpg" alt="銀山温泉黃昏雪景" loading="lazy" />
-          <div class="photo-caption"><a href="https://www.ginzanonsen.jp/" target="_blank" rel="noopener">銀山温泉（大正浪漫雪景與煤氣燈）</a></div>
+          <img src="images/ginzan.jpg" alt="銀山温泉黃昏雪景" onerror="this.style.display='none'" />
+          <div class="photo-caption"><a href="https://maps.google.com/?q=Ginzan+Onsen" target="_blank">銀山温泉（大正浪漫雪景與煤氣燈）</a></div>
         </div>
         <div class="photo-card">
-          <img src="images/day2_takimikan.jpg" alt="滝と蕎麦の宿 瀧見舘" loading="lazy" />
-          <div class="photo-caption"><a href="https://www.takimikan.jp/" target="_blank" rel="noopener">滝と蕎麦の宿 瀧見舘（白銀の滝高台温泉宿）</a></div>
+          <img src="images/takimikan.jpg" alt="滝と蕎麦の宿 瀧見舘" onerror="this.style.display='none'" />
+          <div class="photo-caption"><a href="https://www.takimikan.jp/" target="_blank">滝と蕎麦の宿 瀧見舘（白銀の滝高台温泉宿）</a></div>
         </div>
       </div>
-
-      <ul class="timeline-list">
-        <li><span class="time-tag">09:30</span>於蔵王附近咖啡店享用悠閒早餐與手沖咖啡，隨後辦理退房。</li>
-        <li><span class="time-tag">10:00</span>駕車前往 <a href="https://mitsui-shopping-park.com/mop/sendaiport/" target="_blank" rel="noopener">三井アウトレットパーク 仙台港（Mitsui Outlet Park Sendai Port）</a>（車程約 1 小時），於 Outlet 逛街購物並享用午餐。</li>
-        <li><span class="time-tag">14:00</span>離開 Outlet 沿海岸路線北上前往<a href="https://www.matsushima-kanko.com/" target="_blank" rel="noopener">松島（Matsushima）</a>（車程約 30 分鐘），欣賞松島灣島嶼風光及瑞嚴寺、五大堂或圓通院周邊散策。</li>
-        <li><span class="time-tag">15:15</span>離開松島前往山形縣尾花沢市溫泉旅館 <a href="https://www.takimikan.jp/" target="_blank" rel="noopener">滝と蕎麦の宿 瀧見舘（Takimi-kan）</a>（車程約 2 小時 15 分）。</li>
-        <li><span class="time-tag">17:30</span>抵達高台溫泉旅館 <a href="https://www.takimikan.jp/" target="_blank" rel="noopener">滝と蕎麦の宿 瀧見舘（Takimi-kan）</a> 辦理入住，浸泡俯瞰白銀の滝的展望露天風呂，並享用精緻山形創作會席料理晚餐。</li>
+      <ul class="timeline">
+        <li>09:30 於蔵王附近咖啡店享用悠閒早餐與手沖咖啡，隨後辦理退房。</li>
+        <li>10:00 駕車前往 <a href="https://maps.google.com/?q=Mitsui+Outlet+Park+Sendai+Port" target="_blank">三井アウトレットパーク 仙台港（Mitsui Outlet Park Sendai Port）</a>（車程約 1 小時），於 Outlet 逛街購物並享用午餐。</li>
+        <li>14:00 離開 Outlet 沿海岸路線北上前往<a href="https://maps.google.com/?q=Matsushima+Miyagi" target="_blank">松島（Matsushima）</a>（車程約 30 分鐘），欣賞松島灣島嶼風光及瑞嚴寺、五大堂或圓通院周邊散策。</li>
+        <li>15:15 離開松島前往山形縣尾花沢市溫泉旅館 <a href="https://www.takimikan.jp/" target="_blank">滝と蕎麦の宿 瀧見舘（Takimi-kan）</a>（車程約 2 小時 15 分）。</li>
+        <li>17:30 抵達高台溫泉旅館 <a href="https://www.takimikan.jp/" target="_blank">滝と蕎麦の宿 瀧見舘（Takimi-kan）</a> 辦理入住，浸泡俯瞰白銀の滝的展望露天風呂，並享用精緻山形創作會席料理晚餐。</li>
       </ul>
-
       <div class="stay-box">
-        <div class="stay-title">下榻住宿</div>
-        <div><a href="https://www.takimikan.jp/" target="_blank" rel="noopener">銀山温泉 滝と蕎麦の宿 瀧見舘（Takimi-kan）</a>（山形県尾花沢市・附設無料停車場）</div>
+        <span>下榻住宿</span>
+        <a href="https://www.takimikan.jp/" target="_blank">銀山温泉 滝と蕎麦の宿 瀧見舘（Takimi-kan）</a>（山形県尾花沢市・附設無料停車場）
       </div>
-
-      <table class="meal-table">
-        <tr>
-          <th>早餐 Breakfast</th>
-          <th>午餐 Lunch</th>
-          <th>晚餐 Dinner</th>
-        </tr>
-        <tr>
-          <td>蔵王周邊咖啡店早餐</td>
-          <td>三井 Outlet 仙台港 / 松島海鮮午餐</td>
-          <td>瀧見舘山形創作會席料理</td>
-        </tr>
+      <table class="meals">
+        <thead>
+          <tr><th>早餐 Breakfast</th><th>午餐 Lunch</th><th>晚餐 Dinner</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>蔵王周邊咖啡店早餐</td><td>三井 Outlet 仙台港 / 松島海鮮午餐</td><td>瀧見舘山形創作會席料理</td></tr>
+        </tbody>
       </table>
-    </article>
+    </section>
 
-    <!-- DAY 03 -->
-    <article class="day-card" id="day3" data-day="day3">
-      <div class="day-badge-row">
+    <!-- DAY 3 -->
+    <section class="day-card" data-day="day3">
+      <div class="day-header">
         <span class="day-badge">DAY 03</span>
         <span class="day-date">2027年3月1日（一）</span>
       </div>
-      <div class="day-route-title">
-        <a href="https://www.takimikan.jp/" target="_blank" rel="noopener">瀧見舘</a> →
-        <a href="https://www.ginzanonsen.jp/" target="_blank" rel="noopener">銀山温泉街散策・足湯</a> →
-        <a href="https://www.ichitabi.jp/spot/data.php?p=8" target="_blank" rel="noopener">嚴美溪（Genbikei Gorge）</a> →
-        <a href="https://maps.google.com/?q=Osawa+Onsen+Sansuikaku,+Hanamaki,+Iwate" target="_blank" rel="noopener">大沢温泉 山水閣（Osawa Onsen Sansuikaku）</a>
+      <div class="day-route">
+        <a href="https://www.takimikan.jp/" target="_blank">瀧見舘</a> →
+        <a href="https://maps.google.com/?q=Ginzan+Onsen" target="_blank">銀山温泉街散策・足湯</a> →
+        <a href="https://maps.google.com/?q=Genbikei+Gorge" target="_blank">嚴美溪（Genbikei Gorge）</a> →
+        <a href="https://maps.google.com/?q=大沢温泉+山水閣" target="_blank">大沢温泉 山水閣（Osawa Onsen Sansuikaku）</a>
       </div>
-
       <div class="photo-grid">
         <div class="photo-card">
-          <img src="images/day3_genbikei.jpg" alt="岩手縣一關市・嚴美溪" loading="lazy" />
-          <div class="photo-caption"><a href="https://www.ichitabi.jp/spot/data.php?p=8" target="_blank" rel="noopener">嚴美溪（Genbikei Gorge・磐井川奇岩雪景）</a></div>
+          <img src="images/genbikei.jpg" alt="岩手縣一關市・嚴美溪" onerror="this.style.display='none'" />
+          <div class="photo-caption"><a href="https://maps.google.com/?q=Genbikei+Gorge" target="_blank">嚴美溪（Genbikei Gorge・磐井川奇岩雪景）</a></div>
         </div>
         <div class="photo-card">
-          <img src="images/day3_sansuikaku.jpg" alt="花巻温泉郷・大沢温泉 山水閣" loading="lazy" />
-          <div class="photo-caption"><a href="https://maps.google.com/?q=Osawa+Onsen+Sansuikaku,+Hanamaki,+Iwate" target="_blank" rel="noopener">花巻温泉郷・大沢温泉 山水閣（豊沢川渓流湯宿）</a></div>
+          <img src="images/sansuikaku.jpg" alt="花巻温泉郷・大沢温泉 山水閣" onerror="this.style.display='none'" />
+          <div class="photo-caption"><a href="https://maps.google.com/?q=大沢温泉+山水閣" target="_blank">花巻温泉郷・大沢温泉 山水閣（豊沢川渓流湯宿）</a></div>
         </div>
       </div>
-
-      <ul class="timeline-list">
-        <li><span class="time-tag">08:00</span>於瀧見舘享用傳統日式朝食，餐後辦理退房。</li>
-        <li><span class="time-tag">09:30</span>前往<a href="https://www.ginzanonsen.jp/" target="_blank" rel="noopener">銀山温泉（Ginzan Onsen）</a>温泉街漫步，欣賞銀山川兩岸的大正浪漫木造建築與雪景，並體驗川畔「和楽足湯（Warashiyu Footbath）」。</li>
-        <li><span class="time-tag">11:30</span>駕車前往岩手縣一關市名勝 <a href="https://www.ichitabi.jp/spot/data.php?p=8" target="_blank" rel="noopener">嚴美溪（Genbikei Gorge / 厳美渓）</a>（車程約 2 小時）。</li>
-        <li><span class="time-tag">13:30</span>抵達嚴美溪停留約 2 小時，享用午餐、品嚐著名「郭公飛天糰子（かっこうだんご）」並漫步欣賞磐井川溪谷奇岩與冬景。</li>
-        <li><span class="time-tag">15:30</span>離開嚴美溪北上前往花巻温泉郷 <a href="https://maps.google.com/?q=Osawa+Onsen+Sansuikaku,+Hanamaki,+Iwate" target="_blank" rel="noopener">大沢温泉 山水閣（Osawa Onsen Sansuikaku）</a>（車程約 1 小時）。</li>
-        <li><span class="time-tag">16:30</span>抵達大沢温泉 山水閣辦理入住，享受渓流露天風呂「豊沢の湯」與自炊部名湯「大沢の湯」，晚間享用岩手時令會席晚餐。</li>
+      <ul class="timeline">
+        <li>08:00 於瀧見舘享用傳統日式朝食，餐後辦理退房。</li>
+        <li>09:30 前往<a href="https://maps.google.com/?q=Ginzan+Onsen" target="_blank">銀山温泉（Ginzan Onsen）</a>温泉街漫步，欣賞銀山川兩岸的大正浪漫木造建築與雪景，並體驗川畔「和楽足湯（Warashiyu Footbath）」。</li>
+        <li>11:30 駕車前往岩手縣一關市名勝 <a href="https://maps.google.com/?q=Genbikei+Gorge" target="_blank">嚴美溪（Genbikei Gorge / 厳美渓）</a>（車程約 2 小時）。</li>
+        <li>13:30 抵達嚴美溪停留約 2 小時，享用午餐、品嚐著名「郭公飛天糰子（かっこうだんご）」並漫步欣賞磐井川溪谷奇岩與冬景。</li>
+        <li>15:30 離開嚴美溪北上前往花巻温泉郷 <a href="https://maps.google.com/?q=大沢温泉+山水閣" target="_blank">大沢温泉 山水閣（Osawa Onsen Sansuikaku）</a>（車程約 1 小時）。</li>
+        <li>16:30 抵達大沢温泉 山水閣辦理入住，享受渓流露天風呂「豊沢の湯」與自炊部名湯「大沢の湯」，晚間享用岩手時令會席晚餐。</li>
       </ul>
-
       <div class="stay-box">
-        <div class="stay-title">下榻住宿</div>
-        <div><a href="https://maps.google.com/?q=Osawa+Onsen+Sansuikaku,+Hanamaki,+Iwate" target="_blank" rel="noopener">大沢温泉 山水閣（Osawa Onsen Sansuikaku）</a>（岩手県花巻市・可同時巡遊館內 5 處名湯）</div>
+        <span>下榻住宿</span>
+        <a href="https://maps.google.com/?q=大沢温泉+山水閣" target="_blank">大沢温泉 山水閣（Osawa Onsen Sansuikaku）</a>（岩手県花巻市・可同時巡遊館內 5 處名湯）
       </div>
-
-      <table class="meal-table">
-        <tr>
-          <th>早餐 Breakfast</th>
-          <th>午餐 Lunch</th>
-          <th>晚餐 Dinner</th>
-        </tr>
-        <tr>
-          <td>瀧見舘日式朝食</td>
-          <td>嚴美溪周邊餐廳 / 郭公糰子</td>
-          <td>大沢温泉 山水閣和食膳</td>
-        </tr>
+      <table class="meals">
+        <thead>
+          <tr><th>早餐 Breakfast</th><th>午餐 Lunch</th><th>晚餐 Dinner</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>瀧見舘日式朝食</td><td>嚴美溪周邊餐廳 / 郭公糰子</td><td>大沢温泉 山水閣和食膳</td></tr>
+        </tbody>
       </table>
-    </article>
+    </section>
 
-    <!-- DAY 04 -->
-    <article class="day-card" id="day4" data-day="day4">
-      <div class="day-badge-row">
+    <!-- DAY 4 -->
+    <section class="day-card" data-day="day4">
+      <div class="day-header">
         <span class="day-badge">DAY 04</span>
         <span class="day-date">2027年3月2日（二）</span>
       </div>
-      <div class="day-route-title">
-        <a href="https://maps.google.com/?q=Osawa+Onsen+Sansuikaku,+Hanamaki,+Iwate" target="_blank" rel="noopener">大沢温泉 山水閣</a> →
-        <a href="http://www.takamatu-kouen.com/info/index.html" target="_blank" rel="noopener">盛岡 高松の池（Takamatsu Pond）</a> →
-        <a href="https://www.google.com/maps/place/?q=place_id:ChIJ6ZZI0SPNml8R7r2xFNNDhyI" target="_blank" rel="noopener">道の駅 かづの あんとらあ（Roadside Station Kazuno Antler）</a> →
-        <a href="https://sukayu.jp/" target="_blank" rel="noopener">酸ヶ湯温泉旅館（Sukayu Onsen Ryokan）</a>
+      <div class="day-route">
+        <a href="https://maps.google.com/?q=大沢温泉+山水閣" target="_blank">大沢温泉 山水閣</a> →
+        <a href="https://maps.google.com/?q=Takamatsu+Pond+Morioka" target="_blank">盛岡 高松の池（Takamatsu Pond）</a> →
+        <a href="https://maps.google.com/?q=東家+本店+盛岡" target="_blank">東家 本店（Azumaya Honten）</a> →
+        <a href="https://maps.google.com/?q=道の駅+かづの+あんとらあ" target="_blank">道の駅 かづの あんとらあ（Roadside Station Kazuno Antler）</a> →
+        <a href="https://www.sukayu.jp/" target="_blank">酸ヶ湯温泉旅館（Sukayu Onsen Ryokan）</a>
       </div>
-
       <div class="photo-grid">
         <div class="photo-card">
-          <img src="images/day4_takamatsu.jpg" alt="盛岡 高松の池與岩手山" loading="lazy" />
-          <div class="photo-caption"><a href="http://www.takamatu-kouen.com/info/index.html" target="_blank" rel="noopener">盛岡・高松の池與岩手山雪景</a></div>
+          <img src="images/takamatsu.jpg" alt="盛岡 高松の池與岩手山" onerror="this.style.display='none'" />
+          <div class="photo-caption"><a href="https://maps.google.com/?q=Takamatsu+Pond+Morioka" target="_blank">盛岡・高松の池與岩手山雪景</a></div>
         </div>
         <div class="photo-card">
-          <img src="images/day4_sukayu.jpg" alt="酸ヶ湯温泉旅館" loading="lazy" />
-          <div class="photo-caption"><a href="https://sukayu.jp/" target="_blank" rel="noopener">八甲田秘湯・酸ヶ湯温泉旅館（ヒバ千人風呂）</a></div>
+          <img src="images/sukayu.jpg" alt="酸ヶ湯温泉旅館" onerror="this.style.display='none'" />
+          <div class="photo-caption"><a href="https://www.sukayu.jp/" target="_blank">八甲田秘湯・酸ヶ湯温泉旅館（ヒバ千人風呂）</a></div>
         </div>
       </div>
-
-      <ul class="timeline-list">
-        <li><span class="time-tag">08:00</span>於山水閣享用朝食，稍作休息後辦理退房。</li>
-        <li><span class="time-tag">10:30</span>駕車前往盛岡市 <a href="http://www.takamatu-kouen.com/info/index.html" target="_blank" rel="noopener">高松の池（Takamatsu Pond / 盛岡高松公園）</a>（車程約 1 小時）。</li>
-        <li><span class="time-tag">11:30</span>於高松の池畔散步遠眺岩手山及冬末天鵝候鳥，並於盛岡市區享用盛岡冷麵、炸醬麵或碗子蕎麥麵午餐。</li>
-        <li><span class="time-tag">13:30</span>沿東北自動車道北上前往秋田縣鹿角市 <a href="https://www.google.com/maps/place/?q=place_id:ChIJ6ZZI0SPNml8R7r2xFNNDhyI" target="_blank" rel="noopener">道の駅 かづの あんとらあ（Roadside Station Kazuno Antler）</a>（車程約 1 小時 30 分）。</li>
-        <li><span class="time-tag">15:00</span>抵達道の駅 かづの あんとらあ停留約 30 分鐘，逛逛當地特產、秋田清酒與伴手禮並稍作休息。</li>
-        <li><span class="time-tag">15:30</span>離開道の駅 かづの あんとらあ，經由鹿角及十和田／八甲田山路前往三百年歷史秘湯 <a href="https://sukayu.jp/" target="_blank" rel="noopener">酸ヶ湯温泉旅館（Sukayu Onsen Ryokan）</a>（車程約 1.5 小時）。</li>
-        <li><span class="time-tag">17:00</span>抵達酸ヶ湯温泉旅館辦理入住，體驗 160 疊全檜木混浴大浴場「ヒバ千人風呂」與乳白色酸性硫磺泉，晚間享用山菜鄉土料理晚餐。</li>
+      <ul class="timeline">
+        <li>08:00 於山水閣享用朝食，稍作休息後辦理退房。</li>
+        <li>10:30 駕車前往盛岡市 <a href="https://maps.google.com/?q=Takamatsu+Pond+Morioka" target="_blank">高松の池（Takamatsu Pond / 盛岡高松公園）</a>（車程約 1 小時）。</li>
+        <li>11:30 於高松の池畔散步遠眺岩手山及冬末天鵝候鳥。</li>
+        <li>12:15 駕車前往盛岡百年老店 <a href="https://maps.google.com/?q=東家+本店+盛岡" target="_blank">東家 本店（Azumaya Honten）</a>（車程約 15 分鐘；午市 11:00–15:00），挑戰盛岡名物「碗子蕎麥麵（わんこそば）」放題午餐。</li>
+        <li>14:00 沿東北自動車道北上前往秋田縣鹿角市 <a href="https://maps.google.com/?q=道の駅+かづの+あんとらあ" target="_blank">道の駅 かづの あんとらあ（Roadside Station Kazuno Antler）</a>（車程約 1 小時 30 分）。</li>
+        <li>15:30 抵達道の駅 かづの あんとらあ停留約 30 分鐘，逛逛當地特產、秋田清酒與伴手禮並稍作休息。</li>
+        <li>16:00 離開道の駅 かづの あんとらあ，經由鹿角及十和田／八甲田山路前往三百年歷史秘湯 <a href="https://www.sukayu.jp/" target="_blank">酸ヶ湯温泉旅館（Sukayu Onsen Ryokan）</a>（車程約 1.5 小時）。</li>
+        <li>17:30 抵達酸ヶ湯温泉旅館辦理入住，體驗 160 疊全檜木混浴大浴場「ヒバ千人風呂」與乳白色酸性硫磺泉，晚間享用山菜鄉土料理晚餐。</li>
       </ul>
-
-      <div class="tip-box">
-        <strong>雪季山路提醒：</strong>八甲田山區 3 月上旬積雪依然深厚，山路多彎且午後易起霧結冰，請預留充足日間行車時間並小心駕駛。
+      <div class="alert-note">
+        <strong>雪季山路提醒：</strong>八甲田山區 3 月上旬積雪依然深厚，山路多彎且傍晚易起霧結冰，若天候不佳可縮短鹿角休息站停留時間以預留充足日間行車時間。
       </div>
-
       <div class="stay-box">
-        <div class="stay-title">下榻住宿</div>
-        <div><a href="https://sukayu.jp/" target="_blank" rel="noopener">酸ヶ湯温泉旅館（Sukayu Onsen Ryokan）</a>（青森県青森市八甲田・國民保養溫泉地第1號）</div>
+        <span>下榻住宿</span>
+        <a href="https://www.sukayu.jp/" target="_blank">酸ヶ湯温泉旅館（Sukayu Onsen Ryokan）</a>（青森県青森市八甲田・國民保養溫泉地第1號）
       </div>
-
-      <table class="meal-table">
-        <tr>
-          <th>早餐 Breakfast</th>
-          <th>午餐 Lunch</th>
-          <th>晚餐 Dinner</th>
-        </tr>
-        <tr>
-          <td>大沢温泉 山水閣朝食</td>
-          <td>盛岡冷麵 / 當地特色午餐</td>
-          <td>酸ヶ湯温泉旅館山菜鄉土料理</td>
-        </tr>
+      <table class="meals">
+        <thead>
+          <tr><th>早餐 Breakfast</th><th>午餐 Lunch</th><th>晚餐 Dinner</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>大沢温泉 山水閣朝食</td><td>東家 本店 碗子蕎麥麵放題（わんこそば）</td><td>酸ヶ湯温泉旅館山菜鄉土料理</td></tr>
+        </tbody>
       </table>
-    </article>
+    </section>
 
-    <!-- DAY 05 -->
-    <article class="day-card" id="day5" data-day="day5">
-      <div class="day-badge-row">
+    <!-- DAY 5 -->
+    <section class="day-card" data-day="day5">
+      <div class="day-header">
         <span class="day-badge">DAY 05</span>
         <span class="day-date">2027年3月3日（三）</span>
       </div>
-      <div class="day-route-title">
-        <a href="https://sukayu.jp/" target="_blank" rel="noopener">酸ヶ湯温泉</a> →
-        <a href="https://www.hakkoda-ropeway.jp/" target="_blank" rel="noopener">八甲田ロープウェー 山麓駅</a> →
-        <a href="https://www.849net.com/" target="_blank" rel="noopener">八食センター</a> →
-        <a href="https://hoshinoresorts.com/en/hotels/aomoriya/" target="_blank" rel="noopener">星野集團 青森屋（Aomoriya）</a>
+      <div class="day-route">
+        <a href="https://www.sukayu.jp/" target="_blank">酸ヶ湯温泉</a> →
+        <a href="http://www.hakkoda-ropeway.jp/" target="_blank">八甲田ロープウェー 山麓駅</a> →
+        <a href="https://www.849net.com/" target="_blank">八食センター</a> →
+        <a href="https://hoshinoresorts.com/ja/hotels/aomoriya/" target="_blank">星野集團 青森屋（Aomoriya）</a>
       </div>
-
       <div class="photo-grid">
         <div class="photo-card">
-          <img src="images/day5_hakkoda.jpg" alt="八甲田ロープウェー冬景" loading="lazy" />
-          <div class="photo-caption"><a href="https://www.hakkoda-ropeway.jp/" target="_blank" rel="noopener">八甲田ロープウェー（冬日樹冰雪原）</a></div>
+          <img src="images/hakkoda.jpg" alt="八甲田ロープウェー冬景" onerror="this.style.display='none'" />
+          <div class="photo-caption"><a href="http://www.hakkoda-ropeway.jp/" target="_blank">八甲田ロープウェー（冬日樹冰雪原）</a></div>
         </div>
         <div class="photo-card">
-          <img src="images/day5_hasshoku.jpg" alt="八戶八食センター七厘村炭烤海鮮" loading="lazy" />
-          <div class="photo-caption"><a href="https://www.849net.com/shichirin-mura/tw/" target="_blank" rel="noopener">八戶・八食センター「七厘村」炭烤海鮮</a></div>
+          <img src="images/hasshoku.jpg" alt="八戶八食センター七厘村炭烤海鮮" onerror="this.style.display='none'" />
+          <div class="photo-caption"><a href="https://www.849net.com/" target="_blank">八戶・八食センター「七厘村」炭烤海鮮</a></div>
         </div>
         <div class="photo-card">
-          <img src="images/day5_aomoriya.jpg" alt="星野集團 青森屋 浮湯露天風呂" loading="lazy" />
-          <div class="photo-caption"><a href="https://hoshinoresorts.com/en/hotels/aomoriya/" target="_blank" rel="noopener">星野集團 青森屋（浮湯露天風呂與睡魔燈籠）</a></div>
+          <img src="images/aomoriya.jpg" alt="星野集團 青森屋 浮湯露天風呂" onerror="this.style.display='none'" />
+          <div class="photo-caption"><a href="https://hoshinoresorts.com/ja/hotels/aomoriya/" target="_blank">星野集團 青森屋（浮湯露天風呂與睡魔燈籠）</a></div>
         </div>
       </div>
-
-      <ul class="timeline-list">
-        <li><span class="time-tag">08:30</span>於酸ヶ湯温泉旅館享用朝食並辦理退房。</li>
-        <li><span class="time-tag">09:00</span>駕車 8 分鐘前往 <a href="https://www.hakkoda-ropeway.jp/" target="_blank" rel="noopener">八甲田ロープウェー 山麓駅（Hakkoda Ropeway Sanroku Station）</a>，搭乘空中纜車登上田茂萢岳山頂，俯瞰八甲田連峰與冬末雪原樹冰絕景。</li>
-        <li><span class="time-tag">13:00</span>下山後東行前往八戶市 <a href="https://www.849net.com/" target="_blank" rel="noopener">八食センター（Hasshoku Center）</a>（車程約 1.5 小時）。</li>
-        <li><span class="time-tag">14:30</span>抵達八食センター，於市場挑選現撈扇貝、牡丹蝦、海膽及各式魚鮮，並到館內「<a href="https://www.849net.com/shichirin-mura/tw/" target="_blank" rel="noopener">七厘村</a>」體驗炭火現烤海鮮遲午餐。</li>
-        <li><span class="time-tag">16:00</span>駕車前往三沢市 <a href="https://hoshinoresorts.com/en/hotels/aomoriya/" target="_blank" rel="noopener">星野集團 青森屋（Hoshino Resorts Aomoriya）</a>（車程約 20 分鐘）。</li>
-        <li><span class="time-tag">17:00</span>抵達青森屋辦理入住，體驗「浮湯」露天風呂、青森睡魔祭燈籠迴廊、津輕三味線現場演奏及館內自助晚餐。</li>
+      <ul class="timeline">
+        <li>08:30 於酸ヶ湯温泉旅館享用朝食並辦理退房。</li>
+        <li>09:00 駕車 8 分鐘前往 <a href="http://www.hakkoda-ropeway.jp/" target="_blank">八甲田ロープウェー 山麓駅（Hakkoda Ropeway Sanroku Station）</a>，搭乘空中纜車登上田茂萢岳山頂，俯瞰八甲田連峰與冬末雪原樹冰絕景。</li>
+        <li>13:00 下山後東行前往八戶市 <a href="https://www.849net.com/" target="_blank">八食センター（Hasshoku Center）</a>（車程約 1.5 小時）。</li>
+        <li>14:30 抵達八食センター，於市場挑選現撈扇貝、牡丹蝦、海膽及各式魚鮮，並到館內「<a href="https://www.849net.com/" target="_blank">七厘村</a>」體驗炭火現烤海鮮遲午餐。</li>
+        <li>16:00 駕車前往三沢市 <a href="https://hoshinoresorts.com/ja/hotels/aomoriya/" target="_blank">星野集團 青森屋（Hoshino Resorts Aomoriya）</a>（車程約 20 分鐘）。</li>
+        <li>17:00 抵達青森屋辦理入住，體驗「浮湯」露天風呂、青森睡魔祭燈籠迴廊、津輕三味線現場演奏及館內自助晚餐。</li>
       </ul>
-
       <div class="stay-box">
-        <div class="stay-title">下榻住宿</div>
-        <div><a href="https://hoshinoresorts.com/en/hotels/aomoriya/" target="_blank" rel="noopener">星野集團 青森屋（Hoshino Resorts Aomoriya）</a>（青森県三沢市）</div>
+        <span>下榻住宿</span>
+        <a href="https://hoshinoresorts.com/ja/hotels/aomoriya/" target="_blank">星野集團 青森屋（Hoshino Resorts Aomoriya）</a>（青森県三沢市）
       </div>
-
-      <table class="meal-table">
-        <tr>
-          <th>早餐 Breakfast</th>
-          <th>午餐 Lunch</th>
-          <th>晚餐 Dinner</th>
-        </tr>
-        <tr>
-          <td>酸ヶ湯温泉旅館朝食</td>
-          <td>八食センター「七厘村」炭烤海鮮</td>
-          <td>青森屋館內晚餐（のれそれ食堂）</td>
-        </tr>
+      <table class="meals">
+        <thead>
+          <tr><th>早餐 Breakfast</th><th>午餐 Lunch</th><th>晚餐 Dinner</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>酸ヶ湯温泉旅館朝食</td><td>八食センター「七厘村」炭烤海鮮</td><td>青森屋館內晚餐（のれそれ食堂）</td></tr>
+        </tbody>
       </table>
-    </article>
+    </section>
 
-    <!-- DAY 06 -->
-    <article class="day-card" id="day6" data-day="day6">
-      <div class="day-badge-row">
+    <!-- DAY 6 -->
+    <section class="day-card" data-day="day6">
+      <div class="day-header">
         <span class="day-badge">DAY 06</span>
         <span class="day-date">2027年3月4日（四）</span>
       </div>
-      <div class="day-route-title">
-        <a href="https://hoshinoresorts.com/en/hotels/aomoriya/" target="_blank" rel="noopener">青森屋</a> →
-        <a href="https://rent.toyota.co.jp/shop/detail.aspx?rCode=62101&eCode=017" target="_blank" rel="noopener">トヨタレンタカー 八戸駅西口店</a>還車 →
-        東北新幹線 → <a href="https://www.sendai-airport.co.jp/en/" target="_blank" rel="noopener">仙台空港</a> → 香港
+      <div class="day-route">
+        <a href="https://hoshinoresorts.com/ja/hotels/aomoriya/" target="_blank">青森屋</a> →
+        <a href="https://maps.google.com/?q=トヨタレンタカー+八戸駅西口店" target="_blank">トヨタレンタカー 八戸駅西口店</a>還車 →
+        東北新幹線 → <a href="https://maps.google.com/?q=Sendai+Airport" target="_blank">仙台空港</a> → 香港
       </div>
-
       <div class="photo-grid">
         <div class="photo-card">
-          <img src="images/day6_shinkansen.jpg" alt="東北新幹線 E5系 Hayabusa" loading="lazy" />
-          <div class="photo-caption"><a href="https://www.eki-net.com/en/jreast-train-reservation/Top/Index" target="_blank" rel="noopener">東北新幹線 Hayabusa（八戸駅 → 仙台駅）</a></div>
+          <img src="images/hayabusa.jpg" alt="東北新幹線 E5系 Hayabusa" onerror="this.style.display='none'" />
+          <div class="photo-caption"><a href="https://www.eki-net.com/" target="_blank">東北新幹線 Hayabusa（八戸駅 → 仙台駅）</a></div>
         </div>
       </div>
-
-      <ul class="timeline-list">
-        <li><span class="time-tag">08:30</span>於<a href="https://hoshinoresorts.com/en/hotels/aomoriya/" target="_blank" rel="noopener">青森屋</a>享用朝食並辦理退房。</li>
-        <li><span class="time-tag">09:00</span>駕車前往 <a href="https://rent.toyota.co.jp/shop/detail.aspx?rCode=62101&eCode=017" target="_blank" rel="noopener">トヨタレンタカー 八戸駅西口店（Toyota Rent a Car Hachinohe Station West）</a> 辦理還車（車程約 20 分鐘，請預留加滿油時間）。</li>
-        <li><span class="time-tag">10:17</span>於八戸駅搭乘<a href="https://www.eki-net.com/en/jreast-train-reservation/Top/Index" target="_blank" rel="noopener">東北新幹線</a>前往仙台駅（車程 1 小時 12 分；後備班次為 11:07 出發，約 13:30 抵機場）。</li>
-        <li><span class="time-tag">11:29</span>抵達仙台駅，可於站內購買仙台牛舌便當或伴手禮。</li>
-        <li><span class="time-tag">12:30</span>轉乘<a href="https://www.senat.co.jp/en" target="_blank" rel="noopener">仙台空港アクセス線（Sendai Airport Access Line）</a>前往仙台空港（車程約 25 分鐘）。</li>
-        <li><span class="time-tag">13:00</span>抵達<a href="https://www.sendai-airport.co.jp/en/" target="_blank" rel="noopener">仙台国際空港</a>辦理登機及行李託運手續。</li>
-        <li><span class="time-tag">15:00</span>搭乘香港快運 <a href="https://www.hkexpress.com/" target="_blank" rel="noopener">HK Express UO891</a> 啟程返港，預計 19:40 抵達香港國際機場。</li>
+      <ul class="timeline">
+        <li>08:30 於<a href="https://hoshinoresorts.com/ja/hotels/aomoriya/" target="_blank">青森屋</a>享用朝食並辦理退房。</li>
+        <li>09:00 駕車前往 <a href="https://maps.google.com/?q=トヨタレンタカー+八戸駅西口店" target="_blank">トヨタレンタカー 八戸駅西口店（Toyota Rent a Car Hachinohe Station West）</a> 辦理還車（車程約 20 分鐘，請預留加滿油時間）。</li>
+        <li>10:17 於八戸駅搭乘<a href="https://www.eki-net.com/" target="_blank">東北新幹線</a>前往仙台駅（車程 1 小時 12 分；後備班次為 11:07 出發，約 13:30 抵機場）。</li>
+        <li>11:29 抵達仙台駅，可於站內購買仙台牛舌便當或伴手禮。</li>
+        <li>12:30 轉乘<a href="https://www.senat.co.jp/" target="_blank">仙台空港アクセス線（Sendai Airport Access Line）</a>前往仙台空港（車程約 25 分鐘）。</li>
+        <li>13:00 抵達<a href="https://maps.google.com/?q=Sendai+Airport" target="_blank">仙台国際空港</a>辦理登機及行李託運手續。</li>
+        <li>15:00 搭乘香港快運 <a href="https://www.hkexpress.com/" target="_blank">HK Express UO891</a> 啟程返港，預計 19:40 抵達香港國際機場。</li>
       </ul>
-
       <div class="stay-box">
-        <div class="stay-title">交通與返程重點</div>
-        <div>八戸駅西口還車 → 東北新幹線（10:17–11:29）往仙台駅 → 仙台空港線往機場 → 搭乘 UO891（15:00–19:40）返港</div>
+        <span>交通與返程重點</span>
+        八戸駅西口還車 → 東北新幹線（10:17–11:29）往仙台駅 → 仙台空港線往機場 → 搭乘 UO891（15:00–19:40）返港
       </div>
-
-      <table class="meal-table">
-        <tr>
-          <th>早餐 Breakfast</th>
-          <th>午餐 Lunch</th>
-          <th>晚餐 Dinner</th>
-        </tr>
-        <tr>
-          <td>青森屋館內朝食</td>
-          <td>仙台駅牛舌便當 / 機場餐廳</td>
-          <td>機上 / 返抵香港後</td>
-        </tr>
+      <table class="meals">
+        <thead>
+          <tr><th>早餐 Breakfast</th><th>午餐 Lunch</th><th>晚餐 Dinner</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>青森屋館內朝食</td><td>仙台駅牛舌便當 / 機場餐廳</td><td>機上 / 返抵香港後</td></tr>
+        </tbody>
       </table>
-    </article>
+    </section>
 
-    <!-- NOTES -->
     <section class="notes-card">
       <h2>自駕與冬日行前重點 Notes</h2>
       <ul>
         <li><strong>車輛與雪胎配置：</strong>2 月底至 3 月上旬蔵王、銀山温泉及八甲田山區仍有積雪與路面結冰可能，務必預訂 <strong>4WD + 雪胎（Studless Tires）</strong>，並確認仙台空港取車、八戸駅西口異地還車之單程費用。</li>
         <li><strong>銀山温泉冬季交通：</strong>銀山温泉街內禁止一般車輛進入，入住瀧見舘請依旅館指示停放於指定停車場或搭乘接駁車。</li>
-        <li><strong>八甲田纜車天候確認：</strong>八甲田ロープウェー易受強風或暴風雪影響暫停營運，Day 5 早上出發前請先至<a href="https://www.hakkoda-ropeway.jp/" target="_blank" rel="noopener">官網</a>確認當日運行狀況。</li>
-        <li><strong>東北新幹線指定席：</strong>東北新幹線 Hayabusa（はやぶさ）為全車指定席，建議提早透過 <a href="https://www.eki-net.com/en/jreast-train-reservation/Top/Index" target="_blank" rel="noopener">JR East Ekinet</a> 預訂 Day 6 八戸 → 仙台座位及大型行李放置區。</li>
+        <li><strong>盛岡碗子蕎麥麵午市：</strong>東家 本店午市營業時間為 11:00–15:00，設有專用停車場（東家駐車場），建議 12:15 左右抵達避開正午尖峰排隊。</li>
+        <li><strong>八甲田纜車天候確認：</strong>八甲田ロープウェー易受強風或暴風雪影響暫停營運，Day 5 早上出發前請先至<a href="http://www.hakkoda-ropeway.jp/" target="_blank">官網</a>確認當日運行狀況。</li>
+        <li><strong>東北新幹線指定席：</strong>東北新幹線 Hayabusa（はやぶさ）為全車指定席，建議提早透過 <a href="https://www.eki-net.com/" target="_blank">JR East Ekinet</a> 預訂 Day 6 八戸 → 仙台座位及大型行李放置區。</li>
       </ul>
     </section>
 
@@ -832,26 +694,43 @@
   </div>
 
   <script>
-    function filterDay(dayId, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      document.querySelectorAll('.day-card').forEach(card => {
-        if (dayId === 'all' || card.dataset.day === dayId) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
-      if (dayId !== 'all') {
-        const el = document.getElementById(dayId);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('tohoku-theme');
+    if (savedTheme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      toggleBtn.textContent = '☀️ 淺色模式';
     }
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme');
+        localStorage.setItem('tohoku-theme', 'light');
+        toggleBtn.textContent = '🌙 深色模式';
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        localStorage.setItem('tohoku-theme', 'dark');
+        toggleBtn.textContent = '☀️ 淺色模式';
+      }
+    });
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const dayCards = document.querySelectorAll('.day-card');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.day;
+        dayCards.forEach(card => {
+          if (target === 'all' || card.dataset.day === target) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
   </script>
 </body>
 </html>
-```[cite: 2]
